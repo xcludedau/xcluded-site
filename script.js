@@ -89,7 +89,7 @@ if (quoteBookingLink) {
             document.getElementById("vehicleYear").focus();
             return;
         }
-        sessionStorage.setItem("xcludedQuoteDraft", JSON.stringify({
+        try { sessionStorage.setItem("xcludedQuoteDraft", JSON.stringify({
             vehicleType: vehicleSelect.value,
             vehicle: [year, make, model].filter(Boolean).join(" "),
             year: year,
@@ -98,7 +98,7 @@ if (quoteBookingLink) {
             shade: document.getElementById("tintShade").value,
             removal: removalCheckbox.checked,
             quote: quote
-        }));
+        })); } catch {}
         const params = new URLSearchParams({
             year, make, model,
             shade: document.getElementById("tintShade").value,
