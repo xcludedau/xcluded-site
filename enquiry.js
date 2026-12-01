@@ -12,7 +12,7 @@
   const money=c=>new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD',maximumFractionDigits:2}).format(c/100);
   const refreshPrice=()=>{if(!structured)return;const base=rates[fields.vehicleCategory.value],extra=fields.removalAddon.checked?rates.removal:0;form.querySelector('[data-estimate]').textContent=Number.isInteger(base)&&Number.isInteger(extra)?money(base+extra)+' estimated total':'Manual quote / pricing to be confirmed';form.querySelector('[data-removal-price]').textContent=Number.isInteger(rates.removal)?' (+'+money(rates.removal)+')':'';};
   if(structured)fetch(window.XCLUDED_ENQUIRY_ENDPOINT).then(r=>{if(!r.ok)throw Error();return r.json()}).then(r=>{rates=Object.fromEntries(r.pricing.map(x=>[x.code,x.amount_cents]));refreshPrice()}).catch(()=>refreshPrice());
-  const types = {singleCab:'single cab ute',hatchback:'hatchback',sedan:'sedan',dualCab:'dual cab ute',suv:'SUV',large4wd:'large 4WD / wagon',other:'other vehicle'};
+  const types = {singleCab:'single cab ute',hatchback:'hatchback',sedan:'sedan',dualCab:'dual cab ute',suv:'SUV',large4wd:'large 4WD / wagon',other:'other vehicle',unsure:'unsure'};
   const vehicle = [params.get('year'),params.get('make'),params.get('model')].filter(Boolean).join(' ').slice(0,150);
   if (vehicle) fields.vehicle.value = vehicle;
   const shade=params.get('shade'), removal=params.get('removal'), type=params.get('vehicleType');
