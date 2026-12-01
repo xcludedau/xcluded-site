@@ -2,25 +2,16 @@
 /* XCLUDED - Instant Quote Calculator */
 
 // Our standard retail prices
-const tintPrices = {
-    singleCab: 300,
-    hatchback: 350,
-    sedan: 400,
-    dualCab: 400,
-    suv: 450,
-    large4wd: 500
-};
-
-// Additional charges
-const tintRemovalPrice = 200;
-const bookingDeposit = 50;
+let tintPrices = {};
+let tintRemovalPrice;
+let bookingDeposit;
 
 // Calculate an estimated quote
 function calculateQuote(vehicleType, needsRemoval) {
 
     const tintPrice = tintPrices[vehicleType];
 
-    if (tintPrice === undefined) {
+    if (!Number.isFinite(tintPrice) || !Number.isFinite(tintRemovalPrice) || !Number.isFinite(bookingDeposit)) {
         return null;
     }
 
@@ -52,7 +43,7 @@ function updateQuote() {
     const quote = calculateQuote(vehicleType, needsRemoval);
 
     if (quote === null) {
-        quoteTotal.textContent = "Quote unavailable";
+        quoteTotal.textContent = "Manual quote / price to be confirmed";
         quoteBreakdown.textContent = "";
         return;
     }
@@ -71,6 +62,7 @@ removalCheckbox.addEventListener("change", updateQuote);
 
 // Display the correct quote when the page loads
 updateQuote();
+fetch(window.XCLUDED_ENQUIRY_ENDPOINT).then(r=>{if(!r.ok)throw Error();return r.json()}).then(r=>{tintPrices=Object.fromEntries(r.pricing.map(x=>[x.code,x.amount_cents/100]));tintRemovalPrice=tintPrices.removal;bookingDeposit=tintPrices.deposit;updateQuote()}).catch(()=>updateQuote());
 
 // Pass the current estimate to the booking form in the same browser.
 const quoteBookingLink = document.getElementById("quoteBookingLink");
@@ -104,7 +96,7 @@ if (quoteBookingLink) {
             shade: document.getElementById("tintShade").value,
             vehicleType: vehicleSelect.value,
             removal: removalCheckbox.checked ? "Yes" : "No",
-            estimate: String(quote.total)
+            estimate: quote ? String(quote.total) : ''
         });
         quoteBookingLink.href = "booking.html?" + params.toString();
     });
