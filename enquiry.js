@@ -46,4 +46,5 @@
       feedback.textContent='Your enquiry could not be confirmed as received. Please try again, or email xcluded.au@gmail.com. Do not assume it was submitted.';
     }finally{submit.disabled=false;submit.textContent='SUBMIT ENQUIRY';}
   });
+  submit.disabled=false;
 })();
