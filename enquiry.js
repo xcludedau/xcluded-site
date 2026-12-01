@@ -49,6 +49,7 @@
       const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
       let result={};try{result=await response.json()}catch{}
       if(response.status===429){feedback.textContent='Too many requests. Please wait 15 minutes or email us directly.';return;}
+      if(response.status===400){feedback.textContent=result.error||'Please check your details and try again.';return;}
       if(!response.ok||!result.ok)throw Error('Unable to submit');
       form.reset();sync();
       feedback.textContent='Enquiry received. Reference: '+String(result.reference||'')+'. Thanks for contacting XCLUDED — we’ll be in touch. '+(payload.service==='Custom decals'?'Please email your finished artwork with your reference number.':'Your appointment is not confirmed yet.');
