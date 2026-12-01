@@ -18,6 +18,8 @@
   if(removal==='Yes')extra.push('Existing tint removal: Yes');
   if(extra.length)fields.message.value=extra.join('\n');
   if(params.get('service')==='decals')fields.service.value='Custom decals';
+  const syncDecals=()=>{fields.message.placeholder=fields.service.value==='Custom decals'?'Describe your supplied artwork, colour, dimensions and quantity. Email your finished design to xcluded.au@gmail.com after submitting.':'Anything else you would like us to know?';};
+  fields.service.addEventListener('change',syncDecals);syncDecals();
   const syncVehicle=()=>{fields.vehicle.required=['Window tinting','Tint removal','Tinting and removal'].includes(fields.service.value);};
   fields.service.addEventListener('change',syncVehicle);syncVehicle();
   const value=n=>String(fields[n]?.value||'').trim();
@@ -37,7 +39,7 @@
       const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
       let result={};try{result=await response.json()}catch{}
       if(!response.ok||!result.ok)throw Error('Unable to submit');
-      form.reset();syncVehicle();
+      form.reset();syncVehicle();syncDecals();
       feedback.textContent='Enquiry received. Reference: '+String(result.reference||'')+'. Thanks for contacting XCLUDED — we’ll be in touch. Your appointment is not confirmed yet.';
     }catch{
       feedback.textContent='Your enquiry could not be confirmed as received. Please try again, or email xcluded.au@gmail.com. Do not assume it was submitted.';
