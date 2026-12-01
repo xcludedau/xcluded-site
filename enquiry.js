@@ -38,9 +38,10 @@
     try{
       const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
       let result={};try{result=await response.json()}catch{}
+      if(response.status===429){feedback.textContent='Too many requests. Please wait 15 minutes or email us directly.';return;}
       if(!response.ok||!result.ok)throw Error('Unable to submit');
       form.reset();syncVehicle();syncDecals();
-      feedback.textContent='Enquiry received. Reference: '+String(result.reference||'')+'. Thanks for contacting XCLUDED — we’ll be in touch. Your appointment is not confirmed yet.';
+      feedback.textContent='Enquiry received. Reference: '+String(result.reference||'')+'. Thanks for contacting XCLUDED — we’ll be in touch. '+(payload.service==='Custom decals'?'Please email your finished artwork with your reference number.':'Your appointment is not confirmed yet.');
     }catch{
       feedback.textContent='Your enquiry could not be confirmed as received. Please try again, or email xcluded.au@gmail.com. Do not assume it was submitted.';
     }finally{submit.disabled=false;submit.textContent='SUBMIT ENQUIRY';}
